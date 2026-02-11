@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-background-primary text-text-primary;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, #0c0c0e 0%, #121215 100%);
+  }
+
+  * {
+    @apply border-border-subtle;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-background-secondary border border-border-subtle rounded-lg p-4 transition-all duration-normal hover:border-border-hover hover:shadow-md;
+  }
+
+  .card-elevated {
+    @apply bg-background-elevated border border-border-subtle rounded-lg p-6 shadow-md;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-fast;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-hover active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-background-tertiary text-text-primary border border-border hover:bg-background-elevated;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-background-tertiary/50;
+  }
+
+  .input {
+    @apply bg-background-tertiary border border-border-subtle rounded-lg px-3 py-2 text-text-primary placeholder-text-tertiary focus:outline-none focus:border-accent transition-colors duration-fast;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium bg-background-tertiary text-text-secondary border border-border-subtle;
+  }
+
+  .badge-accent {
+    @apply bg-accent-subtle text-accent border-accent/30;
+  }
+
+  .link {
+    @apply text-accent hover:text-accent-hover transition-colors duration-fast underline-offset-2 hover:underline;
+  }
+
+  .heading-h1 {
+    @apply text-4xl font-bold text-text-primary tracking-tight;
+  }
+
+  .heading-h2 {
+    @apply text-3xl font-bold text-text-primary tracking-tight;
+  }
+
+  .heading-h3 {
+    @apply text-2xl font-bold text-text-primary;
+  }
+
+  .heading-h4 {
+    @apply text-xl font-semibold text-text-primary;
+  }
+
+  .text-muted {
+    @apply text-text-secondary text-sm;
+  }
+
+  .divider {
+    @apply border-t border-border-subtle my-4;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-background-tertiary rounded-full hover:bg-border-hover;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-accent bg-opacity-30 text-text-primary;
+}
+
+/* Animation utilities */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
